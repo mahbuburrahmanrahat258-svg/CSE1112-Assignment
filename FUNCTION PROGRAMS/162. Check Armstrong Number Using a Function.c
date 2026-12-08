@@ -1,0 +1,30 @@
+#include <stdio.h>
+int armstrong(int n)
+{
+    int original, rem, sum = 0;
+
+    original = n;
+
+    while(n > 0)
+    {
+        rem = n % 10;
+        sum = sum + rem * rem * rem;
+        n = n / 10;
+    }
+
+    return original == sum;
+}
+
+int main()
+{
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if(armstrong(n))
+        printf("Armstrong Number");
+    else
+        printf("Not Armstrong Number");
+
+    return 0;
+}
